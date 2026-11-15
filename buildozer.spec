@@ -9,9 +9,9 @@ package.domain = org.smartmed
 
 # Folder that contains main.py (project root)
 source.dir = .
-source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,json
+source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,json,txt
 source.exclude_dirs = tests, bin, venv, .venv, .buildozer, __pycache__, .git
-source.exclude_patterns = api_key.txt, *.db, *.md
+source.exclude_patterns = *.db, *.md
 
 # Version is read from __version__ in main.py (currently "0.2.0")
 version.regex = __version__ = ['"](.*)['"]
@@ -31,7 +31,8 @@ version.filename = %(source.dir)s/main.py
 # FIX: android, sqlite3 and openssl were missing. Without "android" the app
 # crashes on launch (notifications.py imports android.permissions).
 requirements = python3,kivy==2.3.0,plyer,certifi,pillow,pyjnius,android,sqlite3,openssl
-p4a.branch = develop
+p4a.branch = v2024.01.21
+p4a.hook = p4a_hook.py
 
 # ---------------------------------------------------------------
 # Display
@@ -39,7 +40,7 @@ p4a.branch = develop
 orientation = portrait
 fullscreen = 0
 icon.filename = %(source.dir)s/src/icon.png
-# presplash.filename = %(source.dir)s/assets/presplash.png
+presplash.filename = %(source.dir)s/src/icon.png
 
 # ---------------------------------------------------------------
 # Android permissions
@@ -61,7 +62,7 @@ android.permissions = INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDUL
 # ---------------------------------------------------------------
 android.api = 34
 android.minapi = 26
-android.ndk = 28c
+android.ndk = 25b
 android.ndk_api = 26
 # FIX: one architecture builds in half the time. Add ", armeabi-v7a"
 # back only for a final APK that must run on very old phones.
@@ -80,7 +81,7 @@ android.add_src = java_src
 # Manifest: the <receiver> block from manifest_extra.xml must end up
 # INSIDE the <application> tag.
 # ---------------------------------------------------------------
-android.extra_manifest_application_arguments = ./manifest_extra.xml
+#android.extra_manifest_application_arguments = ./manifest_extra.xml
 
 # android.logcat_filters = *:S python:D
 
