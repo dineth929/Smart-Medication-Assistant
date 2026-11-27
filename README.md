@@ -106,5 +106,8 @@ add `java_src/` as `android.add_src`, and `manifest_extra.xml` via
 - **Tech:** Kivy, SQLite, Android AlarmManager via pyjnius, Gemini API
 - **Team / links:** SOLO
 
+## Demo
+https://youtu.be/nrE6k7gk2gk
+
 ## License
 MIT (see `LICENSE`).
